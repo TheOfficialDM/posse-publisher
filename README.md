@@ -145,6 +145,8 @@ featured: false
 metaTitle: SEO Title Override
 metaDescription: SEO description for search results
 ogImage: https://example.com/og.jpg
+ogDescription: One line shown under the title on the share image
+featuredImageAlt: A short description of the cover image
 videoUrl: https://youtube.com/watch?v=example
 canonicalUrl: https://yoursite.com/blog/my-post-title
 syndication:
@@ -169,6 +171,8 @@ syndication:
 | `metaTitle` | No | Empty |
 | `metaDescription` | No | Empty |
 | `ogImage` | No | Empty |
+| `ogDescription` | No | Not sent. One line for the share image; sites with a generated OG image (such as devinmarshall.info) show it under the title |
+| `featuredImageAlt` | No | Not sent. Alt text for the cover image |
 | `videoUrl` | No | Empty |
 | `canonicalUrl` | No | Auto-generated from canonical base URL + slug; set explicitly in frontmatter to override |
 | `syndication` | Auto-set | Written back (and kept current) after each successful publish |

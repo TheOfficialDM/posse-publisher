@@ -7,6 +7,20 @@ The website's `/api/publish` endpoint now returns a top-level `url` field with t
 
 ---
 
+## Unreleased
+
+**Share-image text and cover alt text**
+
+### New
+- `ogDescription` frontmatter field: a one-line description for the post's Open Graph image. Sent to custom-api destinations only when set. devinmarshall.info renders it under the title on the generated OG image (110 characters max on that site).
+- `featuredImageAlt` frontmatter field: alt text for the cover image. Sent only when set.
+- Both fields added to the "Posse insert frontmatter template" command.
+
+### Compatibility
+- Fully backward compatible. Notes without these fields produce the same payload as 2.1.1, so other sites see no change.
+
+---
+
 ## 2.1.1
 
 **Auto-publish on save**
