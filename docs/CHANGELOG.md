@@ -7,7 +7,7 @@ The website's `/api/publish` endpoint now returns a top-level `url` field with t
 
 ---
 
-## Unreleased
+## 2.2.0
 
 **Share-image text and cover alt text**
 

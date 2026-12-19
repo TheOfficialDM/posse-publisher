@@ -1,7 +1,7 @@
 {
   "id": "posse-publisher",
   "name": "POSSE Publisher",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "minAppVersion": "0.15.0",
   "description": "Set your site URL, add a destination, and publish to your own site first, then syndicate to Dev.to, Mastodon, and Bluesky.",
   "author": "Devin Marshall",
