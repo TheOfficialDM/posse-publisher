@@ -79,6 +79,8 @@ interface Frontmatter {
   metaTitle?: string;
   metaDescription?: string;
   ogImage?: string;
+  ogDescription?: string;
+  featuredImageAlt?: string;
   videoUrl?: string;
   canonicalUrl?: string;
 }
@@ -93,7 +95,7 @@ function extractBody(content: string): string {
  * Build a Frontmatter object from Obsidian's cached metadata.
  * Falls back gracefully when fields are absent.
  */
-function buildFrontmatter(cache: Record<string, unknown> | undefined): Frontmatter {
+export function buildFrontmatter(cache: Record<string, unknown> | undefined): Frontmatter {
   if (!cache) return {};
   const fm: Frontmatter = {};
 
@@ -107,6 +109,8 @@ function buildFrontmatter(cache: Record<string, unknown> | undefined): Frontmatt
   if (typeof cache.metaTitle === "string") fm.metaTitle = cache.metaTitle;
   if (typeof cache.metaDescription === "string") fm.metaDescription = cache.metaDescription;
   if (typeof cache.ogImage === "string") fm.ogImage = cache.ogImage;
+  if (typeof cache.ogDescription === "string") fm.ogDescription = cache.ogDescription.trim();
+  if (typeof cache.featuredImageAlt === "string") fm.featuredImageAlt = cache.featuredImageAlt.trim();
   if (typeof cache.videoUrl === "string") fm.videoUrl = cache.videoUrl;
 
   if (typeof cache.featured === "boolean") fm.featured = cache.featured;
@@ -283,6 +287,8 @@ featured: false
 metaTitle: 
 metaDescription: 
 ogImage: 
+ogDescription: 
+featuredImageAlt: 
 videoUrl: 
 canonicalUrl: 
 syndication: []
@@ -519,6 +525,9 @@ export default class PossePublisherPlugin extends Plugin {
       metaDescription: frontmatter.metaDescription || "",
       ogImage: frontmatter.ogImage || "",
       videoUrl: frontmatter.videoUrl || "",
+      // Sent only when set, so sites that do not know these fields receive nothing new.
+      ...(frontmatter.ogDescription && { ogDescription: frontmatter.ogDescription }),
+      ...(frontmatter.featuredImageAlt && { featuredImageAlt: frontmatter.featuredImageAlt }),
       ...(canonicalUrl && { canonicalUrl }),
     };
   }

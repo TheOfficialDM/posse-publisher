@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { toSlug, preprocessContent } from "./main.ts";
+import { toSlug, preprocessContent, buildFrontmatter } from "./main.ts";
 
 describe("toSlug", () => {
   it("converts a simple title", () => {
@@ -70,5 +70,28 @@ describe("preprocessContent", () => {
   it("preserves standard markdown", () => {
     const md = "# Title\n\n- bullet\n- list\n\n**bold** and *italic*";
     expect(preprocessContent(md)).toBe(md);
+  });
+});
+
+describe("buildFrontmatter", () => {
+  it("reads ogDescription and featuredImageAlt, trimmed", () => {
+    const fm = buildFrontmatter({
+      ogDescription: "  Goodwill never needed a shared calendar.  ",
+      featuredImageAlt: " A quiet desk by a window ",
+    });
+    expect(fm.ogDescription).toBe("Goodwill never needed a shared calendar.");
+    expect(fm.featuredImageAlt).toBe("A quiet desk by a window");
+  });
+
+  it("ignores non-string values for the new fields", () => {
+    const fm = buildFrontmatter({ ogDescription: 42, featuredImageAlt: ["x"] });
+    expect(fm.ogDescription).toBeUndefined();
+    expect(fm.featuredImageAlt).toBeUndefined();
+  });
+
+  it("leaves the new fields unset when absent", () => {
+    const fm = buildFrontmatter({ title: "T" });
+    expect("ogDescription" in fm).toBe(false);
+    expect("featuredImageAlt" in fm).toBe(false);
   });
 });
